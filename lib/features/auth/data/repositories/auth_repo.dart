@@ -7,11 +7,6 @@ import 'package:bookia_app/features/auth/data/models/auth_params.dart';
 import 'package:bookia_app/features/auth/data/models/auth_respons/auth_response.dart';
 
 class AuthRepo {
-  // ----------------------------------------------------------------------
-  // POST /auth/signin
-  // Response shape (confirmed in Postman): { message, user, token }
-  // token is TOP-LEVEL, not under 'data'.
-  // ----------------------------------------------------------------------
   static Future<AuthRespons?> signin(AuthParams data) async {
     try {
       var response = await DioHelper.post(
@@ -32,12 +27,6 @@ class AuthRepo {
     }
   }
 
-  // ----------------------------------------------------------------------
-  // POST /auth/forgotPasswords
-  // Response shape (confirmed in Postman): { statusMsg, message }
-  // NO token here — code just sends the reset code to the email.
-  // Don't try to read/cache a token from this response.
-  // ----------------------------------------------------------------------
   static Future<AuthRespons?> forgetPassword(AuthParams data) async {
     try {
       var response = await DioHelper.post(
@@ -55,11 +44,6 @@ class AuthRepo {
     }
   }
 
-  // ----------------------------------------------------------------------
-  // POST /auth/verifyResetCode
-  // Response shape (confirmed in Postman): { status: "Success" }
-  // NO token here either.
-  // ----------------------------------------------------------------------
   static Future<AuthRespons?> verifyResetCode(AuthParams data) async {
     try {
       var response = await DioHelper.post(
@@ -77,12 +61,6 @@ class AuthRepo {
     }
   }
 
-  // ----------------------------------------------------------------------
-  // PUT /auth/resetPassword   <-- was DioHelper.post, must be PUT
-  // Only succeeds AFTER verifyResetCode succeeded for the same email.
-  // Make sure AuthParams here includes `email`, since AuthParams.toJson()
-  // needs it — check your createPassword() call in AuthCubit sends it.
-  // ----------------------------------------------------------------------
   static Future<AuthRespons?> resetPassword(AuthParams data) async {
     try {
       var response = await DioHelper.put(
@@ -104,9 +82,6 @@ class AuthRepo {
     }
   }
 
-  // ----------------------------------------------------------------------
-  // POST /auth/signup
-  // ----------------------------------------------------------------------
   static Future<AuthRespons?> signup(AuthParams data) async {
     try {
       var response = await DioHelper.post(
@@ -126,13 +101,6 @@ class AuthRepo {
       return null;
     }
   }
-
-  // ----------------------------------------------------------------------
-  // PUT /users/changeMyPassword  (requires Bearer token header)
-  // Response shape (confirmed in Postman): { message, user, token }
-  // Was missing from your Repo entirely — added it since you already
-  // tested and confirmed this endpoint works.
-  // ----------------------------------------------------------------------
   static Future<AuthRespons?> changeMyPassword(AuthParams data) async {
     try {
       String? token = CacheHelper.getData(key: 'token');
