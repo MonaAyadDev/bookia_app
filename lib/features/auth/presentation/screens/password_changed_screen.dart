@@ -1,4 +1,6 @@
+import 'package:bookia_app/core/Routes/routes.dart';
 import 'package:bookia_app/core/constants/images_app.dart';
+import 'package:bookia_app/core/helper/extinsions.dart';
 import 'package:bookia_app/core/widgets/app_button.dart';
 import 'package:bookia_app/generated/lib/gen.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -46,7 +48,9 @@ class PasswordChangedScreen extends StatelessWidget {
             AppButton(
               text: LocaleKeys.auth_back_to_login.tr(),
               fontSize: 16.sp,
-              onPressed: () {},
+              onPressed: () {
+                context.pushReplacement(Routes.loginScreen);
+              },
             ),
 
             const Spacer(),

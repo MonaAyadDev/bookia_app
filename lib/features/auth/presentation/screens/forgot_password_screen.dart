@@ -28,7 +28,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                 AppDialogs.loadingDialog(context);
               } else if (state is AuthSuccess) {
                 context.pop();
-                context.pushToBase(Routes.otpForgetPasswordScreen);
+                context.pushToBase(Routes.otpVerificationScreen,arguments: cubit);
               } else if (state is AuthError) {
                 context.pop();
                 AppDialogs.errorDialog(

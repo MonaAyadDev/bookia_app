@@ -13,10 +13,12 @@ class AuthCubit extends Cubit<AuthState> {
   final passwordConfirmationController = TextEditingController();
   final newPassController = TextEditingController();
   final verifyCodeController = TextEditingController();
+    final phoneController = TextEditingController();
+
 
   Future<void> login() async {
     emit(AuthLoading());
-    final response = await AuthRepo.login(
+    final response = await AuthRepo.signin(
       AuthParams(
         email: emailController.text,
         password: passwordController.text,
@@ -41,11 +43,23 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  Future<void> createPassword() async {
+  Future<void> otpVeritation() async {
+    emit(AuthLoading());
+    final response = await AuthRepo.verifyResetCode(
+      AuthParams(verifyCode: verifyCodeController.text),
+    );
+    if (response != null) {
+      emit(AuthSuccess());
+    } else {
+      emit(AuthError());
+    }
+  }
+
+  Future<void> resetPassword() async {
     emit(AuthLoading());
     final response = await AuthRepo.resetPassword(
       AuthParams(
-        verifyCode: verifyCodeController.text,
+        email: emailController.text,
         newPassword: newPassController.text,
         newPasswordConfirmation: passwordConfirmationController.text,
       ),
@@ -57,29 +71,15 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  Future<void> otpVeritation() async {
-    emit(AuthLoading());
-    final response = await AuthRepo.checkForgetPassword(
-      AuthParams(
-        verifyCode: verifyCodeController.text,
-        email: emailController.text,
-      ),
-    );
-    if (response != null) {
-      emit(AuthSuccess());
-    } else {
-      emit(AuthError());
-    }
-  }
-
   Future<void> register() async {
     emit(AuthLoading());
-    final response = await AuthRepo.register(
+    final response = await AuthRepo.signup(
       AuthParams(
         email: emailController.text,
         name: nameController.text,
         password: passwordController.text,
         newPasswordConfirmation: passwordConfirmationController.text,
+        phone: phoneController.text
       ),
     );
     if (response != null) {

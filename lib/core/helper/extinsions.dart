@@ -10,8 +10,8 @@ extension Navigation on BuildContext {
     return Navigator.pushReplacementNamed(this, route);
   }
 
-  Future pushToBase(String route) {
-    return Navigator.pushNamedAndRemoveUntil(this, route, (route) => false);
+  void pushToBase(String routeName, {Object? arguments}) {
+    Navigator.pushNamed(this, routeName, arguments: arguments);
   }
 
   void pop() => Navigator.pop(this);

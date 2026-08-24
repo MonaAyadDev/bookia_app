@@ -11,8 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class CreateNewPasswordScreen extends StatelessWidget {
-  const CreateNewPasswordScreen({super.key});
+class CreateNewPassword extends StatelessWidget {
+  const CreateNewPassword({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,7 @@ class CreateNewPasswordScreen extends StatelessWidget {
                 AppDialogs.loadingDialog(context);
               } else if (state is AuthSuccess) {
                 context.pop();
-                context.pushToBase(Routes.passwordChengedScreen);
+                context.pushToBase(Routes.passwordChengedScreen,arguments: cubit);
               } else if (state is AuthError) {
                 context.pop();
                 AppDialogs.errorDialog(
@@ -70,7 +70,7 @@ class CreateNewPasswordScreen extends StatelessWidget {
                 AppButton(
                   text: LocaleKeys.auth_reset_password.tr(),
                   onPressed: () {
-                    cubit.createPassword();
+                    cubit.resetPassword();
                   },
                 ),
               ],

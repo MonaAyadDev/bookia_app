@@ -40,21 +40,32 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => WelcomeScreen());
       case Routes.homeScreen:
         return MaterialPageRoute(builder: (context) => HomeScreen());
-      case Routes.forgetPasswordScreen:
+
+      case Routes.forgotPasswordScreen:
         return MaterialPageRoute(
           builder: (context) => BlocProvider(
             create: (context) => AuthCubit(),
             child: ForgotPasswordScreen(),
           ),
         );
-      case Routes.otpForgetPasswordScreen:
-        return MaterialPageRoute(builder: (context) => OtpVerificationScreen());
-      case Routes.resetPasswordScreen:
+
+      case Routes.otpVerificationScreen:
+        final authCubit = settings.arguments as AuthCubit;
         return MaterialPageRoute(
-          builder: (context) => CreateNewPasswordScreen(),
+          builder: (context) =>
+              BlocProvider.value(value: authCubit, child: OtpVerification()),
         );
+
+      case Routes.newPasswordScreen:
+        final authCubit = settings.arguments as AuthCubit;
+        return MaterialPageRoute(
+          builder: (context) =>
+              BlocProvider.value(value: authCubit, child: CreateNewPassword()),
+        );
+
       case Routes.passwordChengedScreen:
         return MaterialPageRoute(builder: (context) => PasswordChangedScreen());
+
       default:
         return MaterialPageRoute(
           builder: (context) => Scaffold(

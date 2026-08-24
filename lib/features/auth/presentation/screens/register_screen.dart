@@ -67,6 +67,11 @@ class RegisterScreen extends StatelessWidget {
                   hint: LocaleKeys.auth_confirm_password.tr(),
                   controller: cubit.passwordConfirmationController,
                 ),
+                22.verticalSpace,
+                MyTextFormField(
+                  hint: 'enter your phone number',
+                  controller: cubit.phoneController,
+                ),
                 45.verticalSpace,
                 AppButton(
                   text: LocaleKeys.auth_register_now.tr(),
@@ -74,7 +79,6 @@ class RegisterScreen extends StatelessWidget {
                     cubit.register();
                   },
                 ),
-               
               ],
             ),
           ),

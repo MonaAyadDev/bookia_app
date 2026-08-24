@@ -43,4 +43,18 @@ class DioHelper {
       queryParameters: queryParametars,
     );
   }
+
+  static Future<Response> put({
+    required String endPoint,
+    Map<String, dynamic>? data,
+    Map<String, dynamic>? header,
+    Map<String, dynamic>? queryParametars,
+  }) {
+    return dio.put(
+      endPoint,
+      data: data,
+      options: Options(headers: header),
+      queryParameters: queryParametars,
+    );
+  }
 }

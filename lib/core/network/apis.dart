@@ -1,15 +1,18 @@
 // base url and endpoints
 
 abstract class Apis {
-  static const baseUrl = 'https://codingarabic.online/api';
+  static const String baseUrl = 'https://ecommerce.routemisr.com/api/v1';
 
-  // auth
-  static const login = '/login';
-  static const register = '/register';
-  static const forgetPassword = '/forget-password';
-  static const checkForgetPassword = '/check-forget-password';
-  static const resetPassword = '/reset-password';
+  static const String signup = '/auth/signup';
+  static const String signin = '/auth/signin';
+  static const String forgotPassword = '/auth/forgotPasswords';
+  static const String verifyResetCode = '/auth/verifyResetCode';
+  static const String resetPassword = '/auth/resetPassword';
+  static const String verifyToken = '/auth/verifyToken';
 
+  static const String changeMyPassword = '/users/changeMyPassword';
+  static const String updateMe = '/users/updateMe';
+  static const String getAllUsers = '/users';
   // home
   static const sliders = '/sliders';
   static const productsBestseller = '/products-bestseller';

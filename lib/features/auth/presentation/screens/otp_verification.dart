@@ -5,6 +5,7 @@ import 'package:bookia_app/core/helper/extinsions.dart';
 import 'package:bookia_app/core/widgets/app_button.dart';
 import 'package:bookia_app/core/widgets/my_arrow_app.dart';
 import 'package:bookia_app/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:bookia_app/features/auth/presentation/widgets/end_line.dart';
 import 'package:bookia_app/generated/lib/gen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -12,8 +13,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pinput/pinput.dart';
 
-class OtpVerificationScreen extends StatelessWidget {
-  const OtpVerificationScreen({super.key});
+class OtpVerification extends StatelessWidget {
+  const OtpVerification({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +30,7 @@ class OtpVerificationScreen extends StatelessWidget {
               AppDialogs.loadingDialog(context);
             } else if (state is AuthSuccess) {
               context.pop();
-              context.pushToBase(Routes.otpForgetPasswordScreen);
+              context.pushToBase(Routes.newPasswordScreen,arguments: cubit);
             } else if (state is AuthError) {
               context.pop();
               AppDialogs.errorDialog(
@@ -86,30 +87,13 @@ class OtpVerificationScreen extends StatelessWidget {
                 AppButton(
                   text: LocaleKeys.auth_verify.tr(),
                   onPressed: () {
-                    cubit.forgotPassword();
+                    cubit.otpVeritation();
                   },
                 ),
                 Spacer(),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      LocaleKeys.auth_didnt_receive_code.tr(),
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        // إعادة إرسال الكود
-                      },
-                      child: Text(
-                        LocaleKeys.auth_resend.tr(),
-                        style: TextStyle(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ],
+                EndLine(
+                  text: LocaleKeys.auth_didnt_receive_code.tr(),
+                  clickText: LocaleKeys.auth_resend.tr(),
                 ),
               ],
             ),
