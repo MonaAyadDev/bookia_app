@@ -57,7 +57,4 @@
 
 A new Flutter project.
 
-## Code Generation Commands
 
-```bash
-dart run build_runner build --delete-conflicting-outputs
