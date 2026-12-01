@@ -59,7 +59,5 @@ A new Flutter project.
 
 ## Code Generation Commands
 
-### 1. Run Build Runner
-لتوليد الأصول والملفات التلقائية ومسح أي تعارضات سابقة:
 ```bash
 dart run build_runner build --delete-conflicting-outputs
